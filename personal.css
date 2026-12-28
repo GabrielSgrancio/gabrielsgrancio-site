@@ -69,3 +69,9 @@ dialog button:hover{background:#faf9f5;color:#222}
 #education h3[id]{scroll-margin-top:12px}
 #memory code{font-size:.94em}
 @media(max-width:420px){.intro .contact{gap:14px}.subpage h3{line-height:1.25}}
+
+.clear{clear:both}
+.older{clear:both;margin:44px 0;border-top:1px solid var(--line);padding-top:22px}
+.older summary{cursor:pointer;color:var(--blue);font-size:18px}
+.older[open] section{margin:12px 0 26px;padding-top:12px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}

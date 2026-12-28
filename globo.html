@@ -1,5 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Work in video processing, infrastructure and engineering tooling at Globo."><title>Globo | Gabriel Sgrâncio</title><link rel="stylesheet" href="personal.css"><link rel="canonical" href="https://gabrielsgrancio.com.br/globo.html"></head>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Globo | Gabriel Sgrâncio">
+<meta property="og:description" content="Work in video processing, infrastructure and engineering tooling at Globo.">
+<meta property="og:url" content="https://gabrielsgrancio.com.br/globo.html">
+<meta property="og:image" content="https://gabrielsgrancio.com.br/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Sgrâncio, software engineer in Rio de Janeiro">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Work in video processing, infrastructure and engineering tooling at Globo."><title>Globo | Gabriel Sgrâncio</title><link rel="stylesheet" href="personal.css"><link rel="canonical" href="https://gabrielsgrancio.com.br/globo.html"></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="site"><header><a class="logo" aria-label="Gabriel Sgrâncio, home" href="index.html">gs<span>.</span></a><nav><a href="work.html" aria-current="page">Work</a><a href="projects.html">Projects</a><a href="archive.html">Archive</a><a href="about.html">About</a></nav></header>
 <main id="main" class="subpage">
 <p class="back"><a href="work.html">← Work</a></p>
@@ -9,19 +21,19 @@
 <p>My part spans the workflow that runs each job, the cloud resources that carry it out and the data we use to decide what’s worth encoding.</p><figure><img loading="lazy" src="assets/photos/workshop.webp" alt="The team presenting a poster with pink sticky notes" width="1320" height="565"><figcaption>With the Plataformas de Exibição team, May 2026.</figcaption></figure><nav class="jump-links" aria-label="On this page"><a href="#transcoding">Transcoding</a><a href="#infrastructure">Infrastructure</a><a href="#engineering">Across teams</a><a href="#experiments">Experiments</a><a href="#talks">Talks</a></nav>
 
 <section id="transcoding"><h2>Video processing</h2>
-<article id="workflows"><h3>Recovering a job mid-flight</h3><p>I helped design and implement Go services and Temporal workflows for media validation, encoder submission, output checks and registration. Separating those steps lets us retry a failed registration without paying to encode the video again.</p></article>
+<article id="workflows"><h3>Recovering a job mid-flight</h3><p>Sometimes the encoder finishes a video and the last step, registering the output, fails. Running the whole job again would mean paying twice for the same encode. I worked with the team on Go services and Temporal workflows that let us retry registration on its own. We also split out input validation, encoder submission and output checks so each step has a clear point of recovery.</p></article>
 <article id="observer"><h3>Investigating a failed encode</h3><p>I helped build Encoding Observer, which went into production in December 2026. It brings the video, the requested processing and the execution history together. An engineer investigating a failure can follow an individual video through the workflow and see where it stopped.</p></article>
 <article id="efficiency"><h3>Which versions do people watch?</h3><p>I built a distributed pipeline to process CDN logs. Pub/Sub distributes the work to containerized workers that turn delivery requests into consumption metrics.</p><p>I also helped connect those metrics to the resolutions and bitrates we produce. That gave the team a way to flag rarely requested versions for review before changing an encoding profile. I presented the analysis in an <a href="#talks">internal talk</a>.</p></article>
 </section>
 
 <section id="infrastructure"><h2>Infrastructure</h2>
 <article id="capacity"><h3>Keeping jobs moving when capacity runs out</h3><p>I worked on the autoscaler that provisions Google Cloud machines for encoding. If the preferred machine type is unavailable, jobs can fall back to another type or zone.</p><p>A timeout is a different problem. The machine may already exist. I worked on handling that uncertainty before issuing a second provisioning request, and documented how our Go implementation makes capacity decisions.</p></article>
-<article id="migration"><h3>Tsuru Migrator</h3><p>I helped automate the work of moving applications between Tsuru environments. The work involved discovering existing resources, generating Terraform configurations, planning how to roll back and checking that the new environment behaved as expected before switching over.</p></article>
+<article id="migration"><h3>Moving applications with Terraform</h3><p>Before moving an application between Tsuru environments, we needed a reliable account of what was already running. I worked on Tsuru Migrator to turn existing application resources into Terraform configuration. Part of my work was figuring out how to check the new environment before switching traffic and how to roll back if those checks failed.</p></article>
 </section>
 
 <section id="engineering"><h2>Across teams</h2>
-<article id="cicd"><h3>Shared CI/CD pipelines</h3><p>I contributed to a common GitLab CI pipeline and integrated it into a Go service on our transcoding team. That gave us a working example of how another team could reuse the build, test and deploy stages. I also participated in Globo’s Internal Developer Platform guild.</p></article>
-<article id="ai"><h3>AI in engineering</h3><p>I joined Globo’s AI Lab and worked with engineers from other teams to explore how AI could be useful in our day-to-day work. My experiments have included agents that can retrieve documentation and bring together information from issue trackers, observability tools and engineering knowledge. I'm particularly interested in how an agent finds the right context, rather than simply giving it more tools.</p><p>I've also worked on a prototype assistant for our video processing environment. Separately, I explore some of these same questions in <a href="projects.html#memory">Gabriel OS</a>.</p></article>
+<article id="cicd"><h3>Shared CI/CD and engineering metrics</h3><p>I contributed to a shared GitLab CI pipeline for teams across Globo. I integrated it into a Go service on the transcoding team, giving other teams a working example of how to reuse the build, test and deployment stages.</p><p>I also took part in the Internal Developer Platform guild and worked with other teams on engineering metrics.</p></article>
+<article id="ai"><h3>Investigating failures with an agent</h3><p>When an encoding job fails, the execution history can tell you where it stopped. The explanation might be in a past issue or a page of documentation. I prototyped an assistant to bring those pieces together for engineers investigating a video.</p><p>Through Globo’s AI Lab, I explored how teams could use agents in their daily work. My experiments with Mastra and Vertex AI led me to a question I also work on in <a href="projects.html#memory">Gabriel OS</a>. How can I tell whether an agent found the right evidence for its answer?</p></article>
 </section>
 
 <section id="experiments"><h2>Experiments</h2>
