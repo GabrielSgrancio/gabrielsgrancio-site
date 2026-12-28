@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Work on credit and payment services at Parcelex."><title>Parcelex | Gabriel Sgrâncio</title><link rel="stylesheet" href="personal.css"><link rel="canonical" href="https://gabrielsgrancio.com.br/parcelex.html"></head>
+<body><a class="skip" href="#main">Skip to content</a><div class="site"><header><a class="logo" aria-label="Gabriel Sgrâncio, home" href="index.html">gs<span>.</span></a><nav><a href="work.html" aria-current="page">Work</a><a href="projects.html">Projects</a><a href="archive.html">Archive</a><a href="about.html">About</a></nav></header>
+<main id="main" class="subpage">
+<p class="back"><a href="work.html">← Work</a></p>
+<h1>Parcelex</h1>
+<p class="date">Backend Developer · Mar 2025–Jan 2026</p>
+<figure class="pullphoto work-image parcelex-preview">
+<img src="assets/photos/parcelex-app-preview.webp" alt="Two phones showing the Parcelex sign-in and installment screens" width="450" height="580" decoding="async">
+<figcaption>Parcelex product mockups. I worked on the backend behind flows like these.</figcaption>
+</figure>
+<p>I built backend services for a Brazilian credit and payments platform. My work ranged from verifying a customer’s identity to handling overdue installments and reporting on the loan portfolio.</p><p>Alongside the product work I helped build shared tools for the engineers maintaining those services. We used TypeScript and Node.js, Redis, MongoDB, SQL and AWS.</p><nav class="jump-links" aria-label="On this page"><a href="#payments">Payments</a><a href="#platform">Platform</a><a href="#reports">Fund reporting</a><a href="#credit">Credit and identity</a></nav>
+<section id="payments"><h2>Payments and reliability</h2>
+<div class="payment-details">
+<div>
+<article id="idempotency"><h3>One payment, several attempts</h3><p>If a provider completes a payment but its response never arrives, the client may send the request again. I implemented Redis-backed idempotency so our services could recognize a retry and avoid processing a duplicate financial transaction.</p></article>
+<article id="recovery"><h3>Renegotiating an overdue balance</h3><p>I built backend features for renegotiation and debt recovery. The installment view shows the customer’s side of that work. Our services had to distinguish what had been paid, what was overdue and which balance could be renegotiated.</p></article>
+</div>
+<figure class="payment-preview">
+<img src="assets/photos/parcelex-payment-preview.webp" alt="Example installment screen showing paid and overdue installments and a button to renegotiate the debt" width="316" height="632" decoding="async" loading="lazy">
+<figcaption>Example installment view, with a renegotiation option.</figcaption>
+</figure>
+</div>
+</section>
+<section id="platform"><h2>Internal frameworks and data</h2>
+<article id="router"><h3>A common layer for APIs</h3><p>I helped design and build pxRouter, a shared Express framework. It handled authentication, logging, tracing and errors consistently across services. We estimated that it cut boilerplate by about 30%.</p></article>
+<article id="data"><h3>Moving queries from MongoDB to SQL</h3><p>I contributed to our internal ORM. It translated familiar MongoDB-style queries into SQL-backed operations, so teams could migrate data without having to rewrite every caller at once.</p></article></section>
+<section id="reports"><h2>Reporting to the investment fund</h2><p>I automated the preparation and delivery of operational data to the fund financing the credit portfolio. That replaced a manual reporting routine and gave the fund a repeatable way to track the portfolio.</p></section>
+<section id="credit"><h2>Credit and identity</h2>
+<article id="identity"><h3>Verifying applicants</h3><p>I integrated identity checks into onboarding, including liveness detection. I worked on keeping provider-specific details out of the credit application flow so we could change integrations in one place.</p></article>
+<article id="products"><h3>Device-backed loans</h3><p>I developed features for loans secured by a mobile phone and implemented event tracking so the team could follow how applicants moved through the product.</p></article>
+<p><a href="https://docs.parcelex.com.br/fluxo.html">Public API documentation (Portuguese)</a></p></section>
+<p class="next-work">Previous: <a href="lma.html">LMA Shipping →</a></p>
+</main>
+<footer><a href="index.html">Gabriel Sgrâncio</a><nav><a href="about.html#education">Education</a><a href="globo.html#talks">Talks</a><a href="about.html#reading">Reading</a><a href="about.html#research">Research</a><a href="mailto:gabrielsgrancio@outlook.com">Email ↗</a></nav></footer>
+</div><script src="gallery.js"></script></body></html>
