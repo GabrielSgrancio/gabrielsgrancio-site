@@ -75,3 +75,6 @@ dialog button:hover{background:#faf9f5;color:#222}
 .older summary{cursor:pointer;color:var(--blue);font-size:18px}
 .older[open] section{margin:12px 0 26px;padding-top:12px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+/* Keep link arrows independent of the available system fonts. */
+.arrow{display:inline-block;width:.72em;height:.72em;flex:none;background:currentColor;clip-path:polygon(0 90%,76% 14%,20% 14%,20% 0,100% 0,100% 80%,86% 80%,86% 24%,10% 100%)}
+.intro p{text-wrap:pretty}
