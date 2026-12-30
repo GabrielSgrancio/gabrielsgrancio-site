@@ -23,8 +23,16 @@
 <p>I use <code>hstry</code> to organize the original sessions by date, source and speaker. Full-text search works well when I remember a function name or an exact error. For questions where I remember the idea but none of the wording, I built a semantic index using embeddings. The search layer merges the two sets of results, removes duplicates and falls back to text search if the semantic index is unavailable.</p>
 <p>A read-only interface over the Model Context Protocol (MCP) gives other assistants a way to search those records. I can rebuild the index or change the search method without losing the original conversations.</p>
 <h3>What should an agent remember?</h3>
-<p>A search for a technical decision can easily turn up the proposal I ended up rejecting. A background job reads new messages and proposes facts to keep in a separate database. It checks each quote against a message I wrote and marks the proposed memory for review. I can check whether a quote was actually mine, read the surrounding conversation and look for a later correction.</p>
+<p>A search for a technical decision can easily turn up the proposal I ended up rejecting. I built a background job that reads messages and proposes facts to keep in a separate database. It checks each quote against a message I wrote and marks the proposed memory for review. I can check whether a quote was actually mine, read the surrounding conversation and look for a later correction.</p>
 <p>For example, I want a search for “Which database did we choose?” to lead me to the final decision, even if I spent most of the conversation arguing for a different one.</p>
+<h3 id="evaluation">Did the evidence reach the agent?</h3>
+<p>When an assistant gives me an outdated answer, I want to know where it went wrong. I can usually narrow the search by looking at what the agent actually received. Here’s a simplified example of the problem.</p>
+<pre aria-label="Illustrative project history">Mon → Propose Redis
+Tue → Choose Postgres
+Fri → What did we pick?</pre>
+<p>Both quotes could pass a check against the original messages. Only one answers Friday’s question. Even a perfect match for Monday’s wording can send the agent in the wrong direction.</p>
+<p>I use regression tests and execution traces to compare versions of the code that adds context to a session. I check which messages the search returned, which excerpts reached the model and what the answer cited. That lets me separate a retrieval failure from a case where the right evidence was available and the model still chose the older answer.</p>
+<p>One thing I’d like to measure next is how often the agent follows a correction when the earlier proposal appears many more times in the conversation.</p>
 <h3>Where the work runs</h3>
 <p>I run the system on an Arm virtual machine in Oracle Cloud and use Tailscale to reach it from my devices. I wrote a gateway that routes requests between model providers. It checks how much of each quota is left and sets some aside for interactive work. If a background job would eat into that reserve, it can wait.</p>
 <p>Some questions don’t need a language model. When I want to know how I spent yesterday afternoon, a small Python module reads synced ActivityWatch records and adds up minutes by application and domain. It leaves window titles and full URLs out of the results.</p>
@@ -42,7 +50,7 @@
   API (Fastify)
     Redis: counters + queue
       workers: batch inserts into PostgreSQL</pre>
-<p>In local tests I reported 5,000–6,000 requests per second sustained and peaks of 38,000. Those numbers come from the benchmark in the repository, not production traffic.</p>
+<p>In local tests I reported 5,000–6,000 requests per second sustained and peaks of 38,000. Those numbers describe local HTTP throughput. A separate question is how many votes make it to durable storage. If a worker stops after removing a vote from Redis and before committing its batch, the two counts can diverge. I’d test that failure window before relying on the design in production.</p>
 <p><a href="https://github.com/GabrielSgrancio/voting-contest">Source code</a> · <a href="https://github.com/GabrielSgrancio/voting-contest/blob/main/COMMENTS.md">Technical decisions (PT)</a> · <a href="https://youtu.be/R33YrSM_X4Y">Demo</a></p></section>
 <section id="hand"><h2>Mechanical hand</h2><p class="date">2022–23 · Internship at CEFET/RJ</p>
 <p>During my internship at CEFET/RJ, four classmates and I built a mechanical hand controlled by a glove. What drew me to this project was the chance to work on the entire mechanism, from the signal coming off a finger to the tension in a wire.</p>
