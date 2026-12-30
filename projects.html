@@ -14,31 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Gabriel OS, Trampolim, a real-time voting service and a mechanical hand we built during my internship at CEFET/RJ."><title>Projects | Gabriel Sgrâncio</title><link rel="stylesheet" href="personal.css?v=2"><link rel="canonical" href="https://gabrielsgrancio.com.br/projects.html"></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="site"><header><a class="logo" aria-label="Gabriel Sgrâncio, home" href="index.html">gs<span>.</span></a><nav><a href="work.html">Work</a><a href="projects.html" aria-current="page">Projects</a><a href="archive.html">Archive</a><a href="about.html">About</a></nav></header>
 <main id="main" class="subpage">
-<h1>Projects</h1><nav class="jump-links" aria-label="On this page"><a href="#memory">Gabriel OS</a><a href="#trampolim">Trampolim</a><a href="#voting">Voting</a><a href="#hand">Robotics</a><a href="#open">Open source</a><a href="#mars">Mars</a></nav>
-<section id="memory"><h2>Gabriel OS</h2>
-<p class="date">2026 · Personal project · Private repository</p>
-<p>I kept having the same conversation with different coding assistants. I'd explain why I made a decision, switch tools a few days later and have to dig through old chats to find the reasoning again. Gabriel OS is the system I built to carry that context across tools and machines.</p>
-<p>One question captures most of what I want it to do. If I ask an agent to pick up a project we last worked on a month ago, can it figure out where we left off and show me how it knows?</p>
-<h3>Searching more than 19,000 conversations</h3>
-<p>I use <code>hstry</code> to organize the original sessions by date, source and speaker. Full-text search works well when I remember a function name or an exact error. For questions where I remember the idea but none of the wording, I built a semantic index using embeddings. The search layer merges the two sets of results, removes duplicates and falls back to text search if the semantic index is unavailable.</p>
-<p>A read-only interface over the Model Context Protocol (MCP) gives other assistants a way to search those records. I can rebuild the index or change the search method without losing the original conversations.</p>
-<h3>What should an agent remember?</h3>
-<p>A search for a technical decision can easily turn up the proposal I ended up rejecting. I built a background job that reads messages and proposes facts to keep in a separate database. It checks each quote against a message I wrote and marks the proposed memory for review. I can check whether a quote was actually mine, read the surrounding conversation and look for a later correction.</p>
-<p>For example, I want a search for “Which database did we choose?” to lead me to the final decision, even if I spent most of the conversation arguing for a different one.</p>
-<h3 id="evaluation">Did the evidence reach the agent?</h3>
-<p>When an assistant gives me an outdated answer, I want to know where it went wrong. I can usually narrow the search by looking at what the agent actually received. Here’s a simplified example of the problem.</p>
-<pre aria-label="Illustrative project history">Mon → Propose Redis
-Tue → Choose Postgres
-Fri → What did we pick?</pre>
-<p>Both quotes could pass a check against the original messages. Only one answers Friday’s question. Even a perfect match for Monday’s wording can send the agent in the wrong direction.</p>
-<p>I use regression tests and execution traces to compare versions of the code that adds context to a session. I check which messages the search returned, which excerpts reached the model and what the answer cited. That lets me separate a retrieval failure from a case where the right evidence was available and the model still chose the older answer.</p>
-<p>One thing I’d like to measure next is how often the agent follows a correction when the earlier proposal appears many more times in the conversation.</p>
-<h3>Where the work runs</h3>
-<p>I run the system on an Arm virtual machine in Oracle Cloud and use Tailscale to reach it from my devices. I wrote a gateway that routes requests between model providers. It checks how much of each quota is left and sets some aside for interactive work. If a background job would eat into that reserve, it can wait.</p>
-<p>Some questions don’t need a language model. When I want to know how I spent yesterday afternoon, a small Python module reads synced ActivityWatch records and adds up minutes by application and domain. It leaves window titles and full URLs out of the results.</p>
-<h3>From a conversation to a code change</h3>
-<p>I use Hermes to coordinate work. It can gather context, describe a task to a coding agent and give it an isolated Git worktree. That lets me review the changes separately from whatever I'm working on.</p>
-<p>I split day-to-day assistance and maintenance into two roles. The personal assistant can look things up without shell access. Technical work goes through a separate agent, with approvals in chat.</p></section>
+<h1>Projects</h1><nav class="jump-links" aria-label="On this page"><a href="#trampolim">Trampolim</a><a href="#voting">Voting</a><a href="#hand">Robotics</a><a href="#memory">Gabriel OS</a><a href="#open">Open source</a><a href="#mars">Mars</a></nav>
 <section id="trampolim"><h2>Trampolim</h2><p class="date">2026–present · Next.js, React and Supabase</p>
 <p>Lígia Dias and I wanted a way to keep up with our own routines and encourage each other along the way. Lígia designed the experience and I built the app. We use it to plan tasks, track habits and look back at what we actually did.</p>
 <h3>How long did I read today?</h3>
@@ -60,6 +36,10 @@ Fri → What did we pick?</pre>
 <p>We tested PLA and ABS, adjusted printed pieces that didn’t fit, and dealt with broken mounts and problems fastening parts to the motors. Our final presentation documented both the code and the mechanical problems still being worked on. The project was also taken to an event in Brasília.</p>
 <figure class="featurephoto"><img src="assets/archive/bench.webp" alt="Mechanical hand connected to equipment on a lab bench" width="1500" height="844" decoding="async" loading="lazy"><figcaption>On our electronics workbench.</figcaption></figure>
 <p><a href="archive.html#cefet">More photographs from CEFET</a></p></section>
+<section id="memory"><h2>Gabriel OS</h2><p class="date">2026 · Personal project · Private repository</p>
+<p>I kept explaining the same decisions to different coding assistants. I built a search tool that combines exact text matches and embeddings across more than 19,000 conversations. A read-only MCP interface lets assistants look up the original messages.</p>
+<h3 id="evaluation">Which decision still holds?</h3><p>Sometimes the longest discussion is about an idea I later dropped. I use execution traces and regression tests to check which messages reach the assistant and whether it can find a later correction.</p>
+<details class="older"><summary>How I run it</summary><p>I keep the original sessions in <code>hstry</code> and run the system on an Arm VM in Oracle Cloud, connected through Tailscale. I built a gateway that reserves part of each model provider’s quota for interactive work.</p><p>I use Hermes to coordinate tasks. The personal assistant has no shell access. A separate maintenance agent works in isolated Git worktrees, with approvals in chat.</p></details></section>
 <section id="open"><h2>Open source</h2>
 <h3>Koku</h3><p>Which pod made an OpenShift namespace more expensive? I proposed keeping the pod identifier in Koku’s daily cost summaries. My patch included changes to PostgreSQL and Trino queries, a schema migration and tests.</p><p><a href="https://github.com/project-koku/koku/pull/5972">Read my proposal for Koku <span class="arrow" aria-hidden="true"></span></a></p>
 <h3>FirstMate</h3><p>In my fork of FirstMate, I added an optional transport for the Agent Client Protocol. I wrote tests for starting workers, exchanging messages and cancelling jobs. One question kept coming up: whose status should we trust when a worker and its supervisor disagree?</p><p><a href="https://github.com/GabrielSgrancio/firstmate/tree/fm/firstmate-acp-transport-opt-in">Explore the fork <span class="arrow" aria-hidden="true"></span></a></p></section>
